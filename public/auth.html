@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Language Partner | Sign In</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-visual">
+            <div class="auth-visual-content">
+                <div class="auth-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Language Partner</span>
+                </div>
+                <h1>Master Any Language<br>with AI Guidance</h1>
+                <p>Practice writing in 20+ languages. Get instant corrections, personalized quizzes, and track your progress — all powered by AI.</p>
+                <div class="auth-features">
+                    <div class="auth-feature"><i class="fas fa-globe"></i><span>20+ Languages</span></div>
+                    <div class="auth-feature"><i class="fas fa-chart-line"></i><span>Track Progress</span></div>
+                    <div class="auth-feature"><i class="fas fa-brain"></i><span>AI Quizzes</span></div>
+                    <div class="auth-feature"><i class="fas fa-spell-check"></i><span>Instant Feedback</span></div>
+                </div>
+            </div>
+            <div class="auth-visual-glow"></div>
+        </div>
+
+        <div class="auth-form-side">
+            <!-- Login Form -->
+            <div class="auth-card" id="login-card">
+                <h2>Welcome Back</h2>
+                <p class="auth-subtitle">Sign in to continue your learning journey</p>
+                <div class="auth-error hidden" id="login-error"></div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="auth-btn" id="login-btn">
+                        <span>Sign In</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Create one</a></p>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="auth-card hidden" id="signup-card">
+                <h2>Get Started</h2>
+                <p class="auth-subtitle">Create your account and start learning today</p>
+                <div class="auth-error hidden" id="signup-error"></div>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="signup-name" placeholder="Your name" required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="signup-email" placeholder="you@example.com" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="signup-password" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="auth-btn" id="signup-btn">
+                        <span>Create Account</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="#" id="show-login">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Redirect if already logged in
+        if (localStorage.getItem('token')) {
+            window.location.href = '/';
+        }
+
+        const loginCard = document.getElementById('login-card');
+        const signupCard = document.getElementById('signup-card');
+        const loginError = document.getElementById('login-error');
+        const signupError = document.getElementById('signup-error');
+
+        document.getElementById('show-signup').addEventListener('click', (e) => {
+            e.preventDefault();
+            loginCard.classList.add('hidden');
+            signupCard.classList.remove('hidden');
+            loginError.classList.add('hidden');
+        });
+
+        document.getElementById('show-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            signupCard.classList.add('hidden');
+            loginCard.classList.remove('hidden');
+            signupError.classList.add('hidden');
+        });
+
+        function showError(el, msg) {
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function setButtonLoading(btn, loading) {
+            btn.disabled = loading;
+            if (loading) {
+                btn.querySelector('i').className = 'fas fa-spinner fa-spin';
+            } else {
+                btn.querySelector('i').className = 'fas fa-arrow-right';
+            }
+        }
+
+        // Login
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('login-btn');
+            loginError.classList.add('hidden');
+            setButtonLoading(btn, true);
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: document.getElementById('login-email').value,
+                        password: document.getElementById('login-password').value
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('userName', data.user.name);
+                window.location.href = '/';
+            } catch (err) {
+                showError(loginError, err.message);
+            } finally {
+                setButtonLoading(btn, false);
+            }
+        });
+
+        // Signup
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('signup-btn');
+            signupError.classList.add('hidden');
+            setButtonLoading(btn, true);
+
+            try {
+                const res = await fetch('/api/auth/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: document.getElementById('signup-name').value,
+                        email: document.getElementById('signup-email').value,
+                        password: document.getElementById('signup-password').value
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('userName', data.user.name);
+                window.location.href = '/';
+            } catch (err) {
+                showError(signupError, err.message);
+            } finally {
+                setButtonLoading(btn, false);
+            }
+        });
+    </script>
+</body>
+</html>

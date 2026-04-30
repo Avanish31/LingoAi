@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Language Partner | Learn Any Language</title>
+    <meta name="description" content="Practice writing in 20+ languages with AI-powered corrections, quizzes, and progress tracking.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="logo"><i class="fas fa-brain"></i><span>AI Partner</span></div>
+                <div class="user-badge" id="user-badge">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="user-name">Learner</span>
+                    <button class="logout-btn" id="logout-btn" title="Sign Out"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+            <div class="section">
+                <h3><i class="fas fa-globe"></i> Language</h3>
+                <select id="language-select" class="lang-dropdown">
+                    <option value="english">🇬🇧 English</option>
+                    <option value="spanish">🇪🇸 Spanish</option>
+                    <option value="french">🇫🇷 French</option>
+                    <option value="german">🇩🇪 German</option>
+                    <option value="italian">🇮🇹 Italian</option>
+                    <option value="portuguese">🇵🇹 Portuguese</option>
+                    <option value="russian">🇷🇺 Russian</option>
+                    <option value="japanese">🇯🇵 Japanese</option>
+                    <option value="chinese">🇨🇳 Chinese</option>
+                    <option value="korean">🇰🇷 Korean</option>
+                    <option value="arabic">🇸🇦 Arabic</option>
+                    <option value="hindi">🇮🇳 Hindi</option>
+                    <option value="turkish">🇹🇷 Turkish</option>
+                    <option value="dutch">🇳🇱 Dutch</option>
+                    <option value="swedish">🇸🇪 Swedish</option>
+                    <option value="polish">🇵🇱 Polish</option>
+                    <option value="thai">🇹🇭 Thai</option>
+                    <option value="vietnamese">🇻🇳 Vietnamese</option>
+                    <option value="indonesian">🇮🇩 Indonesian</option>
+                    <option value="greek">🇬🇷 Greek</option>
+                </select>
+            </div>
+            <div class="section">
+                <h3><i class="fas fa-layer-group"></i> Level</h3>
+                <div class="level-selector">
+                    <button class="level-btn" data-level="beginner"><i class="fas fa-seedling"></i> Beginner</button>
+                    <button class="level-btn" data-level="intermediate"><i class="fas fa-fire"></i> Intermediate</button>
+                    <button class="level-btn" data-level="advanced"><i class="fas fa-rocket"></i> Advanced</button>
+                </div>
+            </div>
+            <div class="section daily-task">
+                <h3><i class="fas fa-lightbulb"></i> Daily Practice</h3>
+                <div class="task-card"><p id="daily-prompt-text"></p></div>
+            </div>
+            <div class="section dashboard">
+                <h3><i class="fas fa-chart-bar"></i> Progress <span class="lang-badge" id="progress-lang-badge">English</span></h3>
+                <div class="stats-grid">
+                    <div class="stat-item"><span class="stat-value" id="stat-messages">0</span><span class="stat-label">Messages</span></div>
+                    <div class="stat-item"><span class="stat-value" id="stat-corrections">0</span><span class="stat-label">Corrections</span></div>
+                    <div class="stat-item"><span class="stat-value" id="stat-quizzes">0</span><span class="stat-label">Quizzes</span></div>
+                    <div class="stat-item"><span class="stat-value" id="stat-avg-score">—</span><span class="stat-label">Avg Score</span></div>
+                </div>
+                <div class="mistake-chart">
+                    <h4>Common Mistakes</h4>
+                    <ul id="mistake-list">
+                        <li><span>Grammar</span><div class="progress-bar"><div class="fill" id="bar-grammar" style="width:0%"></div></div></li>
+                        <li><span>Tense</span><div class="progress-bar"><div class="fill" id="bar-tense" style="width:0%"></div></div></li>
+                        <li><span>Vocabulary</span><div class="progress-bar"><div class="fill" id="bar-vocabulary" style="width:0%"></div></div></li>
+                        <li><span>Preposition</span><div class="progress-bar"><div class="fill" id="bar-preposition" style="width:0%"></div></div></li>
+                        <li><span>Spelling</span><div class="progress-bar"><div class="fill" id="bar-spelling" style="width:0%"></div></div></li>
+                        <li><span>Word Order</span><div class="progress-bar"><div class="fill" id="bar-wordOrder" style="width:0%"></div></div></li>
+                    </ul>
+                </div>
+                <button class="quiz-trigger-btn" id="suggest-improvement-btn" style="margin-top: 1rem;"><i class="fas fa-lightbulb"></i> Suggest Improvement</button>
+                <button class="quiz-trigger-btn" id="start-practice-btn" style="margin-top: 1rem; background: var(--secondary, #10b981);"><i class="fas fa-comments"></i> Practice Conversation</button>
+            </div>
+            <div class="section">
+                <button class="quiz-trigger-btn" id="start-quiz-btn"><i class="fas fa-graduation-cap"></i> Take a Quiz</button>
+            </div>
+        </aside>
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="chat-header-left">
+                    <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+                    <h2>Conversation <span class="chat-lang-indicator" id="chat-lang-indicator">English</span></h2>
+                    <button id="end-practice-btn" class="hidden" style="background:var(--danger, #ef4444); color:white; padding: 4px 8px; border-radius: 4px; font-size: 12px; margin-left: 10px; border:none; cursor:pointer;"><i class="fas fa-stop-circle"></i> End Practice</button>
+                </div>
+                <span class="status">Online <div class="dot"></div></span>
+            </header>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message model"><div class="message-content">Hello! I'm your AI Language Partner. Pick a language and start writing sentences — I'll help you improve! 🌍</div></div>
+            </div>
+            <div class="correction-panel hidden" id="correction-panel">
+                <div class="correction-header"><span><i class="fas fa-magic"></i> Feedback</span><button id="close-correction"><i class="fas fa-times"></i></button></div>
+                <div class="correction-body">
+                    <p class="original-text" id="feedback-original"></p>
+                    <p class="corrected-text" id="feedback-corrected"></p>
+                    <p class="explanation-text" id="feedback-explanation"></p>
+                </div>
+            </div>
+            <form class="chat-input-area" id="chat-form">
+                <div class="chat-mode-selector">
+                    <label><input type="radio" name="chat-mode" value="practice" checked> Practice Mode</label>
+                    <label><input type="radio" name="chat-mode" value="learning"> Learning Mode</label>
+                </div>
+                <div style="display: flex; gap: 10px; width: 100%;">
+                    <input type="text" id="message-input" placeholder="Type your sentence here..." autocomplete="off">
+                    <button type="submit" id="send-btn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </form>
+        </main>
+    </div>
+    <div class="modal-overlay hidden" id="quiz-modal">
+        <div class="quiz-modal-content">
+            <div class="quiz-header"><h2><i class="fas fa-graduation-cap"></i> <span id="quiz-title">Quiz</span></h2><button class="modal-close-btn" id="close-quiz"><i class="fas fa-times"></i></button></div>
+            <div class="quiz-body" id="quiz-body"></div>
+            <div class="quiz-footer" id="quiz-footer"><button class="quiz-submit-btn" id="submit-quiz-btn">Submit Answers</button></div>
+        </div>
+    </div>
+    <div class="modal-overlay hidden" id="results-modal">
+        <div class="results-modal-content">
+            <div class="results-header"><h2><i class="fas fa-trophy"></i> Results</h2><button class="modal-close-btn" id="close-results"><i class="fas fa-times"></i></button></div>
+            <div class="results-body" id="results-body"></div>
+            <div class="results-footer"><button class="results-close-btn" id="results-done-btn">Continue Learning</button></div>
+        </div>
+    </div>
+    <div class="modal-overlay hidden" id="improvement-modal">
+        <div class="quiz-modal-content">
+            <div class="quiz-header"><h2><i class="fas fa-lightbulb"></i> <span id="improvement-title">Improvement Suggestion</span></h2><button class="modal-close-btn" id="close-improvement"><i class="fas fa-times"></i></button></div>
+            <div class="quiz-body" id="improvement-body"></div>
+            <div class="quiz-footer"><button class="quiz-submit-btn" id="improvement-done-btn">Got it</button></div>
+        </div>
+    </div>
+    <div class="modal-overlay hidden" id="practice-analysis-modal">
+        <div class="quiz-modal-content">
+            <div class="quiz-header"><h2><i class="fas fa-chart-line"></i> <span>Practice Analysis</span></h2><button class="modal-close-btn" id="close-practice-analysis"><i class="fas fa-times"></i></button></div>
+            <div class="quiz-body" id="practice-analysis-body"></div>
+            <div class="quiz-footer"><button class="quiz-submit-btn" id="practice-analysis-done-btn">Got it</button></div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+# Multi-Language AI Tutor — Project Overview
+
+---
+
+## 📌 Problem This Project is Solving
+
+Most people want to learn a new language but face these problems:
+- **No personal tutor** — Hiring a language tutor is expensive.
+- **No instant feedback** — Traditional apps don't correct your sentences in real-time.
+- **One-size-fits-all** — Most apps teach the same content to everyone, ignoring individual weak areas.
+- **Limited languages** — Many platforms only support 3–5 popular languages.
+- **No safe space to practice** — Learners are afraid to make mistakes without judgment.
+
+**Our Solution:** An AI-powered language tutor that supports **20+ languages**, gives **instant sentence corrections**, tracks your **personal mistakes**, and adapts to your **skill level** — all for free, in your browser.
+
+---
+
+## ✨ Features of the Project
+
+### 1. User Authentication (Signup / Login)
+- Secure registration and login using JWT tokens.
+- Each user has their own profile, progress, and history.
+
+### 2. Multi-Language Support (20+ Languages)
+- English, Spanish, French, German, Italian, Portuguese, Russian, Japanese, Chinese, Korean, Arabic, Hindi, Turkish, Dutch, Swedish, Polish, Thai, Vietnamese, Indonesian, Greek.
+- Users can switch languages anytime from the sidebar.
+
+### 3. Practice Mode (Sentence Correction)
+- User writes sentences in the target language.
+- AI corrects mistakes and explains what went wrong.
+- Corrections cover: Grammar, Tense, Vocabulary, Prepositions, Spelling, Word Order.
+- Feedback adapts based on user level (Beginner / Intermediate / Advanced).
+
+### 4. Learning Mode (Language Q&A)
+- User can ask questions **about the language** (grammar rules, vocabulary, how to say something, etc.).
+- AI **only answers language-related questions** — if you ask about math, coding, or anything else, it politely refuses.
+- Keeps a separate chat history from Practice Mode.
+
+### 5. Skill Level System (Beginner / Intermediate / Advanced)
+- Users pick their level per language.
+- AI adjusts its strictness and explanation depth based on the level:
+  - **Beginner** — Only corrects major errors, uses simple words, very encouraging.
+  - **Intermediate** — Corrects grammar + vocabulary, explains the "why".
+  - **Advanced** — Strict mode, corrects everything including unnatural phrasing.
+
+### 6. Mistake Tracking & Dashboard
+- Tracks each type of mistake (grammar, tense, vocabulary, etc.) per language.
+- Visual progress bars show which areas need the most work.
+- Displays: Total Messages, Total Corrections, Quizzes Taken, Average Score.
+
+### 7. AI-Powered Quizzes
+- Generates 10 personalized multiple-choice questions.
+- **60% of questions target your weak areas**, 40% general knowledge.
+- AI analyzes your quiz results and may upgrade/downgrade your level automatically.
+- Shows detailed results with explanations for wrong answers.
+
+### 8. Improvement Suggestions
+- AI analyzes your full mistake history.
+- Gives personalized advice on **what to improve** and **how to improve** with actionable steps.
+
+### 9. Practice Conversation Mode
+- Have a casual conversation with the AI in the target language.
+- AI replies naturally **without correcting mistakes** (like talking to a native speaker).
+- When you end the session, AI gives a **detailed analysis**: score out of 100, fluency feedback, and improvement areas.
+
+### 10. Daily Practice Prompts
+- A new writing prompt every day to keep users engaged.
+
+### 11. Per-Language Progress
+- All stats (messages, corrections, quiz scores, mistake types) are tracked **separately per language**.
+- Switching languages loads that language's history and stats.
+
+---
+
+## 🔧 Technology Stack
+
+| Layer | Technology | Purpose |
+|-------|-----------|---------|
+| **Frontend** | HTML, CSS, JavaScript | User interface (chat, sidebar, modals) |
+| **Backend** | Node.js + Express.js | REST API server |
+| **Database** | MongoDB + Mongoose | Stores users, messages, quiz data |
+| **AI Engine** | Google Gemini API (gemini-flash-lite) | Sentence correction, quiz generation, conversation, learning Q&A |
+| **Authentication** | JWT (JSON Web Tokens) + bcrypt | Secure login/signup, password hashing |
+| **Styling** | Custom CSS (Dark theme, glassmorphism) | Modern, premium UI design |
+| **Fonts** | Google Fonts (Inter, Outfit) | Clean typography |
+| **Icons** | Font Awesome 6 | UI icons |
+
+---
+
+## 🔄 Flow of the Project
+
+```
+1. USER signs up / logs in
+        ↓
+2. Lands on the main dashboard
+        ↓
+3. Selects a LANGUAGE (e.g., French) and LEVEL (e.g., Beginner)
+        ↓
+4. Chooses a MODE:
+   ┌──────────────────────────────────────────────┐
+   │                                              │
+   ▼                                              ▼
+PRACTICE MODE                              LEARNING MODE
+(Write sentences)                     (Ask language questions)
+   │                                              │
+   ▼                                              ▼
+AI corrects mistakes                  AI answers only language
+& gives feedback                      questions, rejects others
+   │                                              │
+   ▼                                              │
+Mistakes are tracked                              │
+in the dashboard                                  │
+   │                                              │
+   └──────────────┬───────────────────────────────┘
+                  ↓
+5. User can also:
+   • Take a QUIZ → AI generates personalized questions
+                  → Results analyzed, level may change
+   • Start PRACTICE CONVERSATION → Chat naturally
+                  → Get analysis & score at the end
+   • Get IMPROVEMENT SUGGESTIONS → Personalized tips
+   • View PROGRESS DASHBOARD → See stats & mistake bars
+```
+
+---
+
+## ✅ Advantages of the Project
+
+### For Users:
+1. **Free AI Tutor** — No need to pay for expensive language classes.
+2. **20+ Languages** — Learn any major world language in one place.
+3. **Instant Feedback** — Get corrections in real-time, not after days.
+4. **Personalized Learning** — AI adapts to YOUR mistakes and level.
+5. **Two Modes** — Practice writing (Practice Mode) or ask questions (Learning Mode).
+6. **Safe Environment** — Make mistakes without fear; the AI is encouraging.
+7. **Track Progress** — See exactly where you're improving and where you need work.
+8. **Smart Quizzes** — Questions target your weak areas, not random topics.
+9. **Works in Browser** — No app download needed, works on any device.
+
+### Technical Advantages:
+1. **Scalable Architecture** — Node.js + MongoDB handles many users efficiently.
+2. **Secure** — JWT authentication, bcrypt password hashing, no plain-text passwords.
+3. **Modular Code** — Clean separation: routes, models, services, middleware.
+4. **AI-Powered** — Uses Google's latest Gemini model for accurate, fast responses.
+5. **Per-Language State** — Each language has independent progress tracking.
+6. **Responsive Design** — Works on desktop and mobile with sidebar toggle.
+7. **Low Cost** — Uses Gemini Flash Lite (cost-effective AI model).
+
+---
+
+## 📁 Project Structure
+
+```
+428/
+├── server.js                  # Entry point — starts Express server
+├── .env                       # Environment variables (API keys, DB URI)
+├── package.json               # Dependencies
+├── public/                    # Frontend (served as static files)
+│   ├── index.html             # Main app page
+│   ├── auth.html              # Login/Signup page
+│   ├── css/style.css          # All styles
+│   └── js/
+│       ├── app.js             # Main app logic (chat, quiz, modes)
+│       └── auth.js            # Login/signup logic
+└── src/                       # Backend
+    ├── models/
+    │   ├── User.js            # User schema (profile, per-language stats)
+    │   ├── Message.js         # Chat message schema (with mode field)
+    │   └── Quiz.js            # Quiz schema
+    ├── routes/
+    │   ├── api.js             # All API routes (chat, quiz, improvement)
+    │   └── auth.js            # Auth routes (signup, login)
+    ├── middleware/
+    │   └── auth.js            # JWT verification middleware
+    └── services/
+        └── aiService.js       # All AI logic (corrections, quizzes, learning)
+```
+
+---
+
+## 🧠 How the AI Works (Simple Explanation)
+
+1. **Practice Mode** — We send the user's sentence + their mistake history + their level to Gemini AI. The AI returns: corrected sentence, explanation, mistake type.
+
+2. **Learning Mode** — We send the user's question + a strict instruction saying "only answer language questions". If the question is off-topic, the AI refuses politely.
+
+3. **Quiz Generation** — We send the user's weak areas + recent practice sentences to Gemini. It generates 10 questions focused 60% on weak areas.
+
+4. **Practice Conversation** — We tell the AI to just chat naturally in the target language without correcting. After the session, we send all messages to get an analysis.
+
+5. **Improvement Suggestion** — We send the full mistake history and AI gives actionable tips.
+
+---
