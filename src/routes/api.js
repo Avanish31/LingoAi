@@ -82,6 +82,7 @@ router.post('/chat', async (req, res) => {
       });
     } else {
       // 1. Get AI Correction & Reply
+      console.log(`💬 Processing chat message: "${message}"`);
       const aiData = await getAIResponse(req.user, message, language);
 
       // 2. Sanitize the type field from AI

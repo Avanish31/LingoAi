@@ -57,13 +57,18 @@ router.post('/login', async (req, res) => {
 
     const user = await User.findOne({ email: email.toLowerCase().trim() });
     if (!user) {
+      console.log(`👤 Login attempt failed: User not found for email ${email}`);
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
 
     const isMatch = await user.comparePassword(password);
     if (!isMatch) {
+      console.log(`🔑 Login attempt failed: Incorrect password for user ${email}`);
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
+
+    console.log(`✅ Login successful for user ${email}`);
+
 
     const token = generateToken(user._id);
 

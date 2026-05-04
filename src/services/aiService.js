@@ -1,11 +1,37 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 const Message = require('../models/Message');
+const fs = require('fs');
+const path = require('path');
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const model = genAI.getGenerativeModel({ 
-  model: 'gemini-flash-lite-latest',
-  generationConfig: { responseMimeType: 'application/json' } 
+  model: 'gemini-3-flash-preview'
 });
+
+console.log('🤖 Initializing Gemini AI with model: gemini-3-flash-preview');
+
+const cleanAndParseJSON = (text) => {
+  try {
+    // Try to find JSON block
+    const match = text.match(/```json\n?([\s\S]*?)\n?```/);
+    const jsonStr = match ? match[1] : text;
+    return JSON.parse(jsonStr.trim());
+  } catch (err) {
+    // Fallback: try to find first { and last }
+    const start = text.indexOf('{');
+    const end = text.lastIndexOf('}');
+    if (start !== -1 && end !== -1) {
+      try {
+        return JSON.parse(text.substring(start, end + 1));
+      } catch (err2) {
+        console.error("Failed to parse AI response:", text);
+        throw new Error("Invalid response from AI");
+      }
+    }
+    console.error("No JSON found in AI response:", text);
+    throw new Error("Invalid response from AI");
+  }
+};
 
 // ─── LANGUAGE DISPLAY NAMES ────────────────────────────────────────
 const LANGUAGE_NAMES = {
@@ -147,16 +173,17 @@ Respond ONLY in JSON:
 
   const prompt = `User sentence (in ${langName}): "${content}"`;
   
-  const chat = model.startChat({ history: cleanHistory });
-  const result = await chat.sendMessage(`${systemPrompt}\n\n${prompt}`);
-  const response = await result.response;
-  const text = response.text();
-  
+// ... removed cleanAndParseJSON from here
+
   try {
-    return JSON.parse(text);
+    const chat = model.startChat({ history: cleanHistory });
+    const result = await chat.sendMessage(`${systemPrompt}\n\n${prompt}`);
+    const response = await result.response;
+    const text = response.text();
+    return cleanAndParseJSON(text);
   } catch (err) {
-    console.error("Failed to parse AI response:", text);
-    throw new Error("Invalid response from AI");
+    console.error("❌ Gemini AI Error:", err.message);
+    throw err;
   }
 };
 
@@ -215,9 +242,8 @@ Respond ONLY in JSON:
   const text = response.text();
   
   try {
-    return JSON.parse(text);
+    return cleanAndParseJSON(text);
   } catch (err) {
-    console.error("Failed to parse quiz response:", text);
     throw new Error("Failed to generate quiz");
   }
 };
@@ -265,7 +291,7 @@ Respond ONLY in JSON:
   const text = response.text();
   
   try {
-    return JSON.parse(text);
+    return cleanAndParseJSON(text);
   } catch (err) {
     console.error("Failed to parse analysis response:", text);
     return {
@@ -310,9 +336,8 @@ Respond ONLY in JSON format:
   const text = response.text();
   
   try {
-    return JSON.parse(text);
+    return cleanAndParseJSON(text);
   } catch (err) {
-    console.error("Failed to parse improvement response:", text);
     throw new Error("Failed to generate improvement suggestion");
   }
 };
@@ -341,9 +366,8 @@ Provide a structured response in ONLY JSON format:
   const text = response.text();
   
   try {
-    return JSON.parse(text);
+    return cleanAndParseJSON(text);
   } catch (err) {
-    console.error("Failed to parse practice analysis response:", text);
     throw new Error("Failed to generate practice analysis");
   }
 };
@@ -402,9 +426,8 @@ Respond ONLY in JSON format:
   const text = response.text();
   
   try {
-    return JSON.parse(text);
+    return cleanAndParseJSON(text);
   } catch (err) {
-    console.error("Failed to parse practice chat response:", text);
     throw new Error("Invalid response from AI");
   }
 };
@@ -435,9 +458,8 @@ Respond ONLY in JSON format:
   const text = response.text();
   
   try {
-    return JSON.parse(text);
+    return cleanAndParseJSON(text);
   } catch (err) {
-    console.error("Failed to parse learning chat response:", text);
     throw new Error("Invalid response from AI");
   }
 };
