@@ -7,7 +7,7 @@ A premium AI-powered chatbot designed to help you improve your English through c
 - **Contextual Conversation**: Remembers last 10-20 messages.
 - **Personalized Learning**: Tracks your common mistake types.
 - **Daily Practice**: Get a daily task to improve your skills.
-- **Glassmorphism UI**: Modern and sleek design.
+- **Glassmorphism UI**: Modern and sleek and very effecient  design.
 
 ## Local Setup
 
